@@ -1,0 +1,11 @@
+{
+  "appId": "com.blockcrew.app",
+  "appName": "BlockCrew",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorNodeJS": {
+      "nodeDir": "nodejs",
+      "startMode": "auto"
+    }
+  }
+}

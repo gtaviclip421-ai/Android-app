@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b5bff">
+<title>BlockCrew – Minecraft Bot Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2fb;--card:#fff;--ink:#14173a;--mut:#5c6489;--line:#dbe1f3;--pri:#e5392b;--acc:#3b5bff;--soft:#e4e9fb;--ok:#12a45f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1128;--card:#171b3d;--ink:#f1f3ff;--mut:#9aa3d6;--line:#2a3066;--pri:#ff6b5f;--acc:#7c93ff;--soft:#222850}}
+:root[data-theme="light"]{--bg:#eef2fb}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;position:relative}
+.hd{background:#3b5bff;color:#fff;padding:18px 18px 16px;border-radius:0 0 28px 28px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:23px;letter-spacing:-.4px}
+.pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;border:0;cursor:pointer}
+.pill.on{background:#12a45f}
+.strip{display:flex;gap:6px;margin:14px 0 6px}
+.strip span{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.28)}
+.cnt{font-size:13px;opacity:.9}
+main{flex:1;overflow-y:auto;padding:16px 16px 100px}
+.tab{display:none}.tab.show{display:block}
+h2{font-weight:800;font-size:20px;margin-bottom:2px}
+.note{color:var(--mut);font-size:13.5px;margin:2px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;box-shadow:0 2px 0 var(--line)}
+.card .band{height:8px}.card .in{padding:14px}
+.card.lock{background:var(--soft);border-style:dashed;box-shadow:none}
+.face{width:60px;height:60px;border-radius:14px;overflow:hidden;display:block;margin-bottom:10px;background:#0d1526}
+.face svg,.face img{width:100%;height:100%;display:block;object-fit:cover}
+.lockbox{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;background:var(--card);color:var(--acc);margin-bottom:10px}
+.card b{display:block;font-weight:800;font-size:16px}
+.card small{color:var(--mut);font-size:12.5px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut);flex:none}.dot.live{background:var(--ok)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{width:100%;border:0;border-radius:16px;padding:14px 18px;font:800 15px Manrope,sans-serif;cursor:pointer;background:var(--pri);color:#fff}
+.btn.sec{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.6}
+.mic{display:flex;align-items:center;justify-content:center;width:82px;height:82px;margin:10px auto;border:0;border-radius:50%;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 0 0 10px var(--soft)}
+.mic.rec{background:var(--pri);animation:pl 1s infinite}
+@keyframes pl{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.mic.rec{animation:none}.sheet{animation:none!important}}
+textarea,input,select{width:100%;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:14px;padding:12px;font:inherit}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+.tl{margin:16px 0}
+.ev{display:flex;gap:12px;position:relative;padding-bottom:10px}
+.ev:not(:last-child)::before{content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;background:var(--line)}
+.ev i{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font:normal 800 12px Manrope;color:#fff;margin-top:2px}
+.ev div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ev small{display:block;color:var(--mut)}
+.hint{background:var(--soft);border-radius:14px;padding:11px 13px;font-size:13.5px;color:var(--mut);margin-top:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 14px}
+summary{font-weight:800;padding:14px 0;cursor:pointer}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details p,details li{color:var(--mut);font-size:14px;margin-bottom:8px}
+details ul,details ol{padding-left:20px;margin-bottom:6px}
+.do b{color:var(--ok)}.dont b{color:var(--pri)}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
+nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;font:700 12px Manrope,sans-serif;cursor:pointer;border-radius:14px}
+nav button.act{color:var(--acc)}nav button.act svg{stroke:var(--acc)}
+nav svg{width:24px;height:24px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bg{position:absolute;inset:0;background:rgba(10,12,35,.6);display:none;align-items:flex-end;z-index:5}.bg.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:16px 0}.bar div{height:100%;width:0;background:var(--pri);transition:width 1s linear}
+.sw{display:flex;gap:8px}.sw button{flex:1;height:34px;border-radius:10px;border:3px solid transparent;cursor:pointer}.sw button.on{border-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hd">
+ <div class="row"><div class="logo">BlockCrew</div><button class="pill" id="eng" title="Tap to re-check the engine">Engine: checking…</button></div>
+ <div class="strip" id="strip"></div><div class="cnt" id="cnt"></div>
+</div>
+<main>
+<section class="tab show" id="t-bots">
+ <h2>Your crew</h2>
+ <p class="note">Slot 1 is free. Each extra slot unlocks after one short ad. Tap a bot to edit it.</p>
+ <div class="hint" style="margin:0 0 14px;background:var(--card);border:1px solid var(--line)">
+  <label for="own" style="margin-top:0">Your gamertag (exactly as shown in Minecraft)</label><input id="own" autocomplete="off">
+  <label for="adr">World address: IP:port, or realm:INVITECODE</label><input id="adr" placeholder="192.168.1.5:19132" autocomplete="off">
+ </div>
+ <div class="grid" id="slots"></div>
+</section>
+<section class="tab" id="t-scene">
+ <h2>Direct a scene</h2>
+ <p class="note">Say or type the bot’s name first, then the action. Say “all” to command every bot.</p>
+ <select id="lang" aria-label="Speech language"><option value="en-IN">Speak English</option><option value="hi-IN">Speak Hindi</option></select>
+ <button class="mic" id="mic" aria-label="Start speaking"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+ <textarea id="say" rows="3" placeholder="Blue, stand behind the tree, then hit me. Red, take a sword from creative and follow me. All, search the cave."></textarea>
+ <div style="height:10px"></div>
+ <button class="btn sec" id="build">Preview scene</button>
+ <div class="tl" id="steps"></div>
+ <button class="btn" id="run" style="display:none">Run scene</button>
+ <div class="hint" id="runlog" style="display:none"></div>
+</section>
+<section class="tab" id="t-guide">
+ <h2>Guide</h2>
+ <p class="note">Everything you need, step by step.</p>
+ <details open><summary>Quick start</summary><ol>
+  <li>In <b>Crew</b>, enter your gamertag and your world address (see “Setup”).</li>
+  <li>Open <b>Crew</b>, tap slot 1, type a name and pick a colour, then Save.</li>
+  <li>Check the <b>Engine</b> badge at the top turns green.</li>
+  <li>Open your world in Minecraft with Multiplayer turned on. Keep it open.</li>
+  <li>Open <b>Scene</b>, speak or type a command, tap <b>Preview scene</b>, then <b>Run scene</b>.</li></ol></details>
+ <details><summary>Setup (one time)</summary><ol>
+  <li>In Minecraft, open your world’s settings. Turn <b>Multiplayer</b> on and <b>Cheats</b> on. Note the IPv4 address and port shown there.</li>
+  <li>In this app, type your gamertag and the address as <code>192.168.1.5:19132</code>. For a Realm, type <code>realm:INVITECODE</code>.</li>
+  <li>Open a bot (tap it), then tap <b>Sign in with Microsoft and join</b>. A code appears. Open microsoft.com/link, enter the code, and sign in with that bot’s own Microsoft account. You only do this once per bot.</li>
+  <li>Each bot needs its own Microsoft account. Never use the account you play with.</li>
+  <li>Make each bot an operator in your world so it can teleport and take items.</li>
+  <li>Keep BlockCrew open in a floating window, and turn off battery optimisation for it so Android does not stop it.</li></ol></details>
+ <details><summary>What each button does</summary><ul>
+  <li><b>Engine badge</b>: checks the engine on your device. Green means ready. Tap to check again.</li>
+  <li><b>Locked slot</b>: opens an ad. After it finishes, the slot unlocks.</li>
+  <li><b>Unlocked bot card</b>: opens the editor for that bot.</li>
+  <li><b>Colour swatches</b>: change the bot’s colour and the name you can call it by.</li>
+  <li><b>Skin (PNG)</b>: shows your skin in the app. In game, set skins with a server skin plugin.</li>
+  <li><b>Microphone</b>: records one sentence and writes it in the box.</li>
+  <li><b>Preview scene</b>: shows who will do what, in order. Nothing is sent.</li>
+  <li><b>Run scene</b>: sends the text to the engine, and the bots start moving.</li></ul></details>
+ <details class="do"><summary>Do</summary><ul>
+  <li><b>Do</b> say the bot’s name or colour before each action.</li>
+  <li><b>Do</b> keep sentences short, and join them with “then”.</li>
+  <li><b>Do</b> stand within about 40 blocks so bots can find you.</li>
+  <li><b>Do</b> use item names like sword, diamond, snowball, egg.</li>
+  <li><b>Do</b> test one bot before running a big scene.</li></ul></details>
+ <details class="dont"><summary>Don’t</summary><ul>
+  <li><b>Don’t</b> enter your Microsoft password anywhere. This app never needs it.</li>
+  <li><b>Don’t</b> use words like “this” or “that”. Name the item.</li>
+  <li><b>Don’t</b> join servers that don’t allow bots.</li>
+  <li><b>Don’t</b> leave the engine port open to the internet.</li></ul></details>
+ <details><summary>Commands you can say</summary><ul>
+  <li>come, follow me, chase me, stay</li><li>sneak up behind me, hit me</li>
+  <li>stand behind the tree</li><li>take a sword from creative</li>
+  <li>pick up, throw it at me, search the cave</li></ul>
+  <p>Hindi works too: aao, mere peeche aao, maaro, dhundho (in Devanagari).</p></details>
+ <details><summary>Troubleshooting</summary><ul>
+  <li><b>Engine: not found</b>: use the installed Android app. A web browser cannot run the engine.</li>
+  <li><b>A bot did nothing</b>: it may still be joining. Bots join about 4.5 seconds apart.</li>
+  <li><b>“take from creative” fails</b>: the bot is not an operator.</li>
+  <li><b>Mic missing</b>: use Chrome, allow the microphone, or type instead.</li></ul></details>
+</section>
+</main>
+<nav>
+ <button class="act" data-t="bots"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2.3.7 3.5 2.7 3.5 6"/></svg>Crew</button>
+ <button data-t="scene"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>Scene</button>
+ <button data-t="guide"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6"/></svg>Guide</button>
+</nav>
+
+<div class="bg" id="adbg"><div class="sheet">
+ <h2>Unlock slot</h2>
+ <p class="note">Watch one short ad to unlock this slot.</p>
+ <div class="bar"><div id="adbar"></div></div>
+ <div id="adbox"></div>
+ <button class="btn" id="adgo">Watch ad</button>
+ <div style="height:8px"></div><button class="btn sec" data-close="adbg">Not now</button>
+</div></div>
+
+<div class="bg" id="edbg"><div class="sheet">
+ <h2 id="edt">Bot settings</h2>
+ <label for="nm">Name (you call the bot by this)</label><input id="nm" maxlength="16">
+ <label>Colour</label><div class="sw" id="sw"></div>
+ <label for="sk">Skin (PNG)</label><input id="sk" type="file" accept="image/png">
+ <label for="ro">Role</label><select id="ro"><option>Friend</option><option>Attacker</option><option>Explorer</option><option>Villager</option></select>
+ <div style="height:16px"></div>
+ <label>World access</label>
+ <button class="btn sec" id="ms">Sign in with Microsoft and join</button>
+ <div class="hint" id="msout" style="display:none"></div>
+ <div style="height:12px"></div>
+ <button class="btn" id="save">Save</button>
+ <div style="height:8px"></div><button class="btn sec" data-close="edbg">Close</button>
+</div></div>
+</div>
+
+<script>
+var ENGINE='http://127.0.0.1:8765';
+var COL=['#2f6bff','#e5392b','#12a45f','#f2a900','#9b4dff'],NM=['Blue','Red','Green','Yellow','Purple'],AL=['blue|नीला|ब्लू','red|लाल|रेड','green|हरा|ग्रीन','yellow|पीला|येलो','purple|बैंगनी|पर्पल'];
+var bots=NM.map(function(n,i){return {open:i===0,name:n,c:COL[i],img:'',ro:'Friend'}});
+try{var sv=JSON.parse(localStorage.getItem('bc_open')||'[]');sv.forEach(function(i){bots[i].open=true})}catch(e){}
+var cur=-1,pend=-1,plan=[],$=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function persist(){try{localStorage.setItem('bc_open',JSON.stringify(bots.map(function(b,i){return b.open?i:-1}).filter(function(i){return i>0})))}catch(e){}}
+function face(b){if(b.img)return '<img alt="" src="'+b.img+'">';return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#0d1526"/><rect x="3" y="2" width="10" height="10" fill="#e0a878"/><rect x="3" y="2" width="10" height="3" fill="#3b2a1e"/><rect x="4" y="7" width="3" height="2" fill="#fff"/><rect x="9" y="7" width="3" height="2" fill="#fff"/><rect x="5" y="7" width="2" height="2" fill="#3a3aa0"/><rect x="9" y="7" width="2" height="2" fill="#3a3aa0"/><rect x="6" y="10" width="4" height="1" fill="#9a5c3a"/><rect x="2" y="12" width="12" height="4" fill="'+b.c+'"/></svg>'}
+function draw(){var h='',n=0,s='';bots.forEach(function(b,i){s+='<span style="background:'+(b.open?b.c:'')+'"></span>';
+ if(b.open){n++;h+='<button class="card" data-i="'+i+'"><div class="band" style="background:'+b.c+'"></div><div class="in"><span class="face">'+face(b)+'</span><b>'+esc(b.name)+'</b><small>'+esc(b.ro)+' · tap to edit</small></div></button>'}
+ else h+='<button class="card lock" data-i="'+i+'"><div class="in"><span class="lockbox"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Slot '+(i+1)+'</b><small>Watch an ad to unlock</small></div></button>'});
+ $('#slots').innerHTML=h;$('#strip').innerHTML=s;$('#cnt').textContent=n+' of 5 bots unlocked'}
+$('#slots').addEventListener('click',function(e){var s=e.target.closest('.card');if(!s)return;var i=+s.dataset.i;
+ if(!bots[i].open){pend=i;$('#adbar').style.width='0';$('#adgo').disabled=false;$('#adgo').textContent='Watch ad';$('#adbg').classList.add('show')}else openEd(i)});
+function sw(){var h='';COL.forEach(function(c){h+='<button type="button" aria-label="Colour" data-c="'+c+'" style="background:'+c+'" class="'+(bots[cur].c===c?'on':'')+'"></button>'});$('#sw').innerHTML=h}
+$('#sw').addEventListener('click',function(e){var c=e.target.dataset.c;if(c){bots[cur].c=c;sw();draw()}});
+function openEd(i){cur=i;var b=bots[i];$('#edt').textContent='Bot '+(i+1)+' settings';$('#nm').value=b.name;$('#ro').value=b.ro;sw();$('#edbg').classList.add('show')}
+/* AD GATE: replace this function with your real ad network call.
+   Client-side checks can be edited by anyone, so for real protection unlock only after your server confirms the ad or payment. */
+function showAd(done){$('#adbar').style.width='100%';setTimeout(done,1000)}
+$('#adgo').onclick=function(){var b=$('#adgo');b.disabled=true;b.textContent='Ad playing…';showAd(function(){bots[pend].open=true;persist();$('#adbg').classList.remove('show');draw();openEd(pend)})};
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){$('#'+b.dataset.close).classList.remove('show')}});
+$('#sk').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){bots[cur].img=r.result;draw()};r.readAsDataURL(f)};
+$('#save').onclick=function(){var b=bots[cur];b.name=$('#nm').value||b.name;b.ro=$('#ro').value;draw();$('#edbg').classList.remove('show')};
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('act')});b.classList.add('act');document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('show')});$('#t-'+b.dataset.t).classList.add('show')}});
+
+var rules=[[/behind (the )?tree|पेड़ के पीछे/i,'Stand behind the tree','Finds the nearest tree and hides on the far side from you'],
+[/creative|take .*(sword|diamond)|क्रिएटिव|निकाल/i,'Take item from creative','Gets the item and holds it'],
+[/pick ?up|उठा/i,'Pick up item','Walks to the nearest dropped item'],
+[/throw|फेंक/i,'Throw item at you','Faces you and throws the held item'],
+[/stay|wait|खड़े रहो|रुक/i,'Stay here','Stops and waits'],
+[/follow|come after|पीछे आओ/i,'Follow you','Walks behind you'],
+[/sneak|behind me|पीछे से|चुपके/i,'Sneak up behind','Walks to a spot behind you'],
+[/hit|attack|मार/i,'Hit once','Walks up and strikes once'],
+[/chase|run|भाग|दौड़/i,'Chase you','Follows you at speed'],
+[/cave|गुफा|केव/i,'Go to the cave','Follows you in'],
+[/search|find|look|ढूं?ढ|खोज/i,'Search around','Pauses, looks around and wanders'],
+[/come|आओ/i,'Come to you','Walks over and stops near you']];
+var ex={'Throw item at you':['Hit once'],'Follow you':['Come to you','Chase you']};
+function acts(p){var a=[];rules.forEach(function(r){var m=p.match(r[0]);if(m)a.push([m.index,r])});a.sort(function(x,y){return x[0]-y[0]});var l=a.map(function(x){return x[1]}),d=[];l.forEach(function(r){(ex[r[1]]||[]).forEach(function(z){d.push(z)})});return l.filter(function(r){return d.indexOf(r[1])<0}).filter(function(r,i,z){return z.indexOf(r)===i})}
+function who(p){var s=[],all=/\ball\b|सब|सभी/i.test(p);bots.forEach(function(b,i){if(!b.open)return;var n=b.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(all||new RegExp('('+AL[i]+'|'+n+')','i').test(p))s.push(i)});return s}
+$('#build').onclick=function(){plan=[];var tg=[],fresh=false;
+ $('#say').value.split(/[,।.]|\sthen\s|\sand\s|\sफिर\s|\sऔर\s/i).forEach(function(p){var w=who(p),a=acts(p);if(w.length)tg=fresh?tg.concat(w):w;fresh=w.length>0&&!a.length;var tt=tg.length?tg:[0];a.forEach(function(r){tt.forEach(function(i){plan.push({i:i,t:r[1],d:r[2]})})})});
+ var h='';if(!plan.length)h='<div class="hint">No action found. Try: “Blue, stand behind the tree, then hit me.”</div>';
+ plan.forEach(function(s,k){var b=bots[s.i];h+='<div class="ev"><i style="background:'+b.c+'">'+(k+1)+'</i><div><b>'+esc(b.name)+': '+s.t+'</b><small>'+s.d+'</small></div></div>'});
+ $('#steps').innerHTML=h;$('#run').style.display=plan.length?'block':'none';$('#runlog').style.display='none'};
+$('#run').onclick=function(){var L=$('#runlog');L.style.display='block';L.textContent='Sending to engine…';
+ fetch(ENGINE,{method:'POST',body:$('#say').value}).then(function(){L.textContent='Sent. Your bots are on it.'}).catch(function(){L.textContent='Engine not found. Start engine.js and check the Guide → Setup.'})};
+function ping(){var e=$('#eng');e.textContent='Engine: checking…';e.classList.remove('on');
+ fetch(ENGINE).then(function(r){return r.json()}).then(function(j){var n=j.filter(function(b){return b.ready}).length;e.textContent='Engine: ready · '+n+' online';e.classList.add('on')}).catch(function(){e.textContent='Engine: not found'})}
+$('#eng').onclick=ping;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=false,sr;
+$('#mic').onclick=function(){var m=$('#mic');if(!SR){$('#say').placeholder='No microphone support here. Please type instead.';return}
+ if(rec){sr.stop();return}sr=new SR();sr.lang=$('#lang').value;sr.onresult=function(e){$('#say').value=e.results[0][0].transcript;$('#build').click()};
+ sr.onend=function(){rec=false;m.classList.remove('rec')};sr.start();rec=true;m.classList.add('rec')};
+var NODE=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorNodeJS;
+function toNode(o){if(!NODE)return Promise.reject(new Error('no engine'));return NODE.send({eventName:'ui',args:[JSON.stringify(o)]})}
+function say2(t){var L=$('#runlog');L.style.display='block';L.textContent=t}
+function onEv(m){var e=$('#eng');
+ if(m.t==='state'){var n=m.bots.filter(function(b){return b&&b.ready}).length;e.textContent='Engine: ready · '+n+' online';e.classList.add('on')}
+ else if(m.t==='code'){var o=$('#msout');o.style.display='block';o.textContent=m.msg}
+ else if(m.t==='log'){say2(m.msg);var o2=$('#msout');if(o2.offsetParent){o2.style.display='block';o2.textContent=m.msg}}}
+if(NODE){NODE.addListener('ev',function(e){try{onEv(JSON.parse(e.args?e.args[0]:e))}catch(x){}})}
+function cfg(){var a=$('#adr').value.trim(),r=/^realm:/i.test(a),h=a.split(':'),o={t:'cfg',owner:$('#own').value.trim(),realm:r?a.slice(6):'',host:r?'':h[0],port:r?19132:(h[1]||19132)};
+ try{localStorage.setItem('bc_cfg',JSON.stringify({o:$('#own').value,a:$('#adr').value}))}catch(x){}return toNode(o)}
+try{var sc=JSON.parse(localStorage.getItem('bc_cfg')||'{}');$('#own').value=sc.o||'';$('#adr').value=sc.a||''}catch(x){}
+$('#own').onchange=$('#adr').onchange=function(){cfg().catch(function(){})};
+$('#ms').onclick=function(){var b=bots[cur];b.name=$('#nm').value||b.name;draw();var o=$('#msout');o.style.display='block';o.textContent='Waiting for the Microsoft code…';
+ cfg().then(function(){return toNode({t:'join',i:cur,label:b.name,al:AL[cur]+'|'+b.name})}).catch(function(){o.textContent='Engine not found. Use the installed Android app.'})};
+$('#run').onclick=function(){say2('Sending…');cfg().then(function(){return toNode({t:'say',text:$('#say').value})}).then(function(){say2('Sent. Your bots are on it.')}).catch(function(){say2('Engine not running. Use the installed Android app.')})};
+function ping(){var e=$('#eng');e.textContent='Engine: checking…';e.classList.remove('on');toNode({t:'ping'}).catch(function(){e.textContent='Engine: not found'})}
+draw();ping();
+</script>
+</body>
+</html>
